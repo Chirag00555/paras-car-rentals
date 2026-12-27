@@ -5,6 +5,7 @@ import CarCard from '../components/CarCard'
 import { useSearchParams } from 'react-router-dom'
 import { useAppContext } from '../context/AppContext'
 import {motion} from 'motion/react'
+import SeoHead from '../components/SeoHead'
 
 const Cars = () => {
 
@@ -56,6 +57,11 @@ const Cars = () => {
 
   return (
     <div>
+      <SeoHead
+        title="Cars for Rent in Jabalpur | Hatchbacks, Sedans, SUVs | Paras Rentals"
+        description="Browse available self-drive cars for rent in Jabalpur at Paras Rentals. Compare hatchbacks, sedans, and SUVs with transparent daily and 12-hour rates."
+        path="/cars"
+      />
 
 
       <motion.div 

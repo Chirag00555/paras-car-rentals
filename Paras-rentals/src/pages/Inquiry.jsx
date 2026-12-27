@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useAppContext } from '../context/AppContext'
 import { toast } from 'react-hot-toast'
 import { motion } from 'motion/react'
+import SeoHead from '../components/SeoHead'
 
 
 
@@ -86,6 +87,11 @@ const handleSubmit = async (e) => {
       onSubmit={handleSubmit}
       className="flex flex-col mt-10 items-center text-sm text-slate-800"
     >
+      <SeoHead
+        title="Contact Paras Car Rental Jabalpur | Book a Car | Paras Rentals"
+        description="Get in touch with Paras Self Drive Car Rental in Jabalpur for bookings, pickup/drop queries, or custom rental plans. Call +91-8871930783 or send an inquiry."
+        path="/inquiry"
+      />
       <motion.p
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}

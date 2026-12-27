@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { useAppContext } from "../context/AppContext";
 import toast from "react-hot-toast";
@@ -8,7 +9,7 @@ const VerifyEmail = () => {
   const [otp, setOtp] = useState("");
   const [searchParams] = useSearchParams();
   const email = searchParams.get("email");
-  const password = sessionStorage.getItem("tempPassword");
+  const password = typeof window !== "undefined" ? sessionStorage.getItem("tempPassword") : null;
 
   const [timer, setTimer] = useState(60);
   const [canResend, setCanResend] = useState(false);
@@ -99,6 +100,10 @@ const VerifyEmail = () => {
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-100 flex items-center justify-center text-sm text-gray-600 bg-black/50"
     >
+      <Helmet>
+        <title>Verify Email | Paras Rentals</title>
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
       <motion.form
         onSubmit={submitHandler}
         initial={{ opacity: 0, y: 30, scale: 0.95 }}

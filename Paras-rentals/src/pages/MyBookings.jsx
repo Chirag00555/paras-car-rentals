@@ -4,6 +4,7 @@ import Title from '../components/Title'
 import { useAppContext } from '../context/AppContext'
 import { motion } from 'motion/react'
 import toast from 'react-hot-toast'
+import { Helmet } from 'react-helmet-async'
 import { Copy, Search } from 'lucide-react'
 
 const MyBookings = () => {
@@ -78,6 +79,10 @@ const MyBookings = () => {
       transition={{ duration: 0.6 }}
       className='px-6 md:px-16 lg:px-24 xl:px-32 2xl:px-48 mt-16 text-sm max-w-7xl'
     >
+      <Helmet>
+        <title>My Bookings | Paras Rentals</title>
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
       <Title
         title="My Bookings"
         subTitle="View and manage your car bookings"

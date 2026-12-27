@@ -12,7 +12,7 @@ const [isResending, setIsResending] = useState(false);
   const [canResend, setCanResend] = useState(false);
 
   const { axios, setToken, setShowOtp, setShowLogin } = useAppContext();
-  const password = sessionStorage.getItem("tempPassword");
+  const password = typeof window !== "undefined" ? sessionStorage.getItem("tempPassword") : null;
 
   // Timer
   useEffect(() => {
