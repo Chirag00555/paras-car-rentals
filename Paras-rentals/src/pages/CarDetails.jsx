@@ -6,6 +6,7 @@ import { useAppContext } from '../context/AppContext'
 import toast from 'react-hot-toast'
 import { motion } from 'motion/react'
 import { JABALPUR_LOCATIONS } from '../assets/assets'
+import SeoHead from '../components/SeoHead'
 
 
 const CarDetails = () => {
@@ -277,6 +278,12 @@ const CarDetails = () => {
 
   return car ? (
     <div className='px-6 md:px-16 lg:px-24 xl:px-32 mt-16'>
+      <SeoHead
+        title={`Rent ${car.brand} ${car.model} in Jabalpur from ₹${car.pricePerDay}/day | Paras Rentals`}
+        description={`Book ${car.brand} ${car.model} for self-drive in Jabalpur at Paras Rentals. Transparent pricing, easy pickup near Railway Station & Dumna Airport.`}
+        path={`/car-details/${car._id || id}`}
+        image={car.image || undefined}
+      />
       <button onClick={() => navigate(-1)} className='flex items-center gap-2 mb-6 text-gray-500 cursor-pointer'>
         <img src={assets.arrow_icon} alt="" className='rotate-180 opacity-65' />
         back to all cars
@@ -294,7 +301,7 @@ const CarDetails = () => {
             transition={{ duration: 0.6 }}
 
 
-            src={car.image} alt="" className='w-full h-auto md:max-h-100 object-cover rounded-xl mb-6 shadow-md' />
+            src={car.image} alt={`${car.brand} ${car.model} for rent in Jabalpur at Paras Rentals`} className='w-full h-auto md:max-h-100 object-cover rounded-xl mb-6 shadow-md' />
           <motion.div className='space-y-6'
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -324,12 +331,12 @@ const CarDetails = () => {
             </div>
 
             <div>
-              <h1 className='text-xl font-medium mb-3'>Description</h1>
+              <h2 className='text-xl font-medium mb-3'>Description</h2>
               <p className='text-gray-500'>{car.description}</p>
             </div>
 
             <div>
-              <h1 className='text-xl font-medium mb-3'>Features</h1>
+              <h2 className='text-xl font-medium mb-3'>Features</h2>
               <ul className='grid grid-cols-1 sm:grid-cols-2 gap-2'>
                 {
                   ["360 camera", "Bluetooth", "GPS", "Heated Seats", "Rear View mirror"].map((item) => (

@@ -1,8 +1,22 @@
-  {
-    "rewrites": [
-      {
-        "source": "/(.*)",
-        "destination": "/"
-      }
-    ]
-  }
+{
+  "trailingSlash": false,
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/owner/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/owner",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/my-bookings",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/verify-email",
+      "destination": "/index.html"
+    }
+  ]
+}

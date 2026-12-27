@@ -1,16 +1,10 @@
-import { createRoot } from 'react-dom/client'
+import { ViteReactSSG } from 'vite-react-ssg'
 import './index.css'
-import App from './App.jsx'
-import { BrowserRouter } from 'react-router-dom'
-import { AppProvider } from './context/AppContext.jsx'
-import {MotionConfig} from 'motion/react'
+import { routes } from './routes.jsx'
 
-createRoot(document.getElementById('root')).render(
-  <BrowserRouter>
-  <AppProvider>
-    <MotionConfig viewport={{once: true}}>
-    <App />
-    </MotionConfig>
-  </AppProvider>
-  </BrowserRouter>,
+export const createRoot = ViteReactSSG(
+  { routes },
+  () => {
+    // vite-react-ssg wraps the app in HelmetProvider internally
+  },
 )

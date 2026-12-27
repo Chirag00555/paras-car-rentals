@@ -1,9 +1,15 @@
 import { Link } from "react-router-dom"
 import { motion } from "motion/react"
+import SeoHead from "../components/SeoHead"
 
 const Sitemap = () => {
   return (
     <div className="min-h-screen bg-light px-6 md:px-16 py-20">
+      <SeoHead
+        title="Sitemap | Paras Rentals"
+        description="Browse all pages on Paras Self Drive Car Rental Jabalpur — Home, Cars, About Us, Inquiry, Coupons, and more."
+        path="/sitemap"
+      />
       <div className="max-w-6xl mx-auto">
 
         {/* Breadcrumb */}

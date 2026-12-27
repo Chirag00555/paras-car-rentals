@@ -73,7 +73,9 @@ export const AppProvider = ({children}) => {
     //function to logout from user
 
     const logout = ()=> {
-        localStorage.removeItem('token')
+        if (typeof window !== 'undefined') {
+            localStorage.removeItem('token')
+        }
         setToken(null)
         setUser(null)
         setIsOwner(false)
@@ -85,6 +87,7 @@ export const AppProvider = ({children}) => {
 
 // 1️⃣ Read token ONCE
 useEffect(() => {
+  if (typeof window === 'undefined') return;
   const storedToken = localStorage.getItem("token");
 
   if (storedToken) {
@@ -107,7 +110,9 @@ useEffect(() => {
     } catch (err) {
       console.error("fetchUser failed:", err);
       setToken(null); // optional: force logout on bad token
-      localStorage.removeItem("token");
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem("token");
+      }
     } finally {
       setIsAuthReady(true); // ✅ ALWAYS runs
     }

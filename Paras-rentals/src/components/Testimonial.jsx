@@ -25,7 +25,7 @@ const Testimonial = () => {
     
     <div className="py-2 px-6 md:px-16 lg:px-24 xl:px-44">
             
-            <Title title="What our Customers Say" subTitle="Discover why discerning travelers choose StayVenture for their luxury accomodations around the world."/>
+            <Title title="What our Customers Say" subTitle="Discover why drivers in Jabalpur choose Paras Rentals for reliable, affordable self-drive cars."/>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-18">
                 {testimonials.map((testimonial, index) => (

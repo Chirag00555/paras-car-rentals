@@ -1,10 +1,16 @@
 import React from "react"
 import { motion } from "motion/react"
 import { assets } from "../../assets/assets"
+import SeoHead from "../../components/SeoHead"
 
 const About = () => {
   return (
     <div className="bg-light min-h-screen flex items-center justify-center px-6 md:px-16 py-20">
+      <SeoHead
+        title="About Paras Self Drive Car Rental, Jabalpur | Paras Rentals"
+        description="Learn about Paras Self Drive Car Rental in Jabalpur — our story, well-maintained fleet, honest pricing, and commitment to hassle-free road trips."
+        path="/about-us"
+      />
       
       {/* Floating Card */}
       <motion.div
