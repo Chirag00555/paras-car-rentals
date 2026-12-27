@@ -73,7 +73,6 @@ export default defineConfig(({ mode }) => {
     },
     ssgOptions: {
       dirStyle: "nested",
-      script: "async",
       includedRoutes: async () => {
         const carRoutes = await fetchCarRoutes(apiBaseUrl);
         return [...STATIC_PUBLIC_ROUTES, ...carRoutes];
